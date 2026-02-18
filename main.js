@@ -109,11 +109,13 @@ cookie.addEventListener('contextmenu', (e) => {
 function click_golden_cookies() {
     for (let i = 0; i < golden.children.length; i++) {
         golden.children[i].click();
+        console.log(golden.children[i].outerHTML);
         console.log('clicked golden');
     }
 
     for (let i = 0; i < shimmer.children.length; i++) {
         shimmer.children[i].click();
+        console.log(shimmer.children[i].outerHTML);
         console.log('clicked shimmer');
     }
 }
