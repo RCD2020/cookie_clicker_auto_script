@@ -71,8 +71,22 @@ function toggle_autoclicker() {
 
 
 function autobuy() {
-    let products = document.querySelectorAll('.product:not(.toggledOff)');
+    let upgrades = document.getElementsByClassName('upgrade');
     let total_cookies = Game.cookies;
+
+    for (let i = 0; i < upgrades.length; i++) {
+        let upgrade_id = Number(upgrades[i].getAttribute('data-id'));
+        let upgrade    = Game.UpgradesById[upgrade_id];
+        let price      = upgrade.getPrice();
+
+        if (price < total_cookies) {
+            upgrades[i].click();
+            total_cookies = Game.cookies;
+        }
+    }
+
+    let products = document.querySelectorAll('.product:not(.toggledOff)');
+    total_cookies = Game.cookies;
 
     let unlocked_most_expensive = 0;
     let unlocked_most_exp_id;
