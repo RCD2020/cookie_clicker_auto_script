@@ -1,4 +1,5 @@
-let cookie = document.getElementById('bigCookie');
+let cookie         = document.getElementById('bigCookie');
+let options_button = document.getElementById('prefsButton').children[0];
 let autoclicker;
 let is_clicking = false;
 let autobuyer;
@@ -31,6 +32,24 @@ style.textContent = `
     color: rgb(61, 123, 255);
     background: transparent !important;
 }
+
+#autoclicker-settings {
+    position: absolute;
+    width: 200px;
+    padding: 5px;
+    z-index: 100000;
+
+    color: black;
+    background-color: #fafafa;
+    border: solid brown 2px;
+
+    font-weight: 550;
+}
+
+#autoclicker-settings button:enabled:hover {
+    color: rgb(61, 123, 255);
+    background: transparent !important;
+}
 `;
 document.head.appendChild(style);
 
@@ -46,6 +65,12 @@ document.addEventListener('click', function(e) {
         menu.style.display = 'none';
     }
 });
+
+
+let settings = document.createElement('div');
+settings.style.display = 'none';
+settings.id = 'autoclicker-settings';
+document.body.appendChild(settings);
 
 
 function start_autoclicker() {
@@ -159,36 +184,105 @@ function br() {
 }
 
 cookie.addEventListener('contextmenu', (e) => {
-    if (is_clicking) {
-        toggle_autoclicker();
-    }
+    // if (is_clicking) {
+    toggle_autoclicker();
+    // }
 
+    // let x = e.clientX;
+    // let y = e.clientY;
+
+    // menu.style.left = `${x}px`;
+    // menu.style.top  = `${y}px`;
+    // menu.style.display = 'block';
+    // menu.innerHTML = '';
+
+    // let autoclick_toggle_label = 'Enable AutoClicker';
+    // menu.appendChild(menu_button(
+    //     autoclick_toggle_label, () => {
+    //         toggle_autoclicker();
+    //         menu.style.display = 'none';
+    //     } 
+    // ));
+
+
+    // menu.appendChild(br());
+    // menu.appendChild(menu_button(
+    //     'Toggle Autobuyer', () => {
+    //         toggle_autobuyer();
+    //         menu.style.display = 'none';
+    //     }
+    // ));
+
+    e.preventDefault();
+});
+
+
+options_button.addEventListener('contextmenu', (e) => {
     let x = e.clientX;
     let y = e.clientY;
 
-    menu.style.left = `${x}px`;
-    menu.style.top  = `${y}px`;
-    menu.style.display = 'block';
-    menu.innerHTML = '';
-
-    let autoclick_toggle_label = 'Enable AutoClicker';
-    menu.appendChild(menu_button(
-        autoclick_toggle_label, () => {
-            toggle_autoclicker();
-            menu.style.display = 'none';
-        } 
-    ));
+    settings.style.left = `${x}px`;
+    settings.style.top  = `${y}px`;
+    settings.style.display = 'block';
+    settings.innerHTML = '';
 
 
-    menu.appendChild(br());
-    menu.appendChild(menu_button(
-        'Toggle Autobuyer', () => {
-            toggle_autobuyer();
-            menu.style.display = 'none';
+    let auto_click_check = document.createElement('input');
+    auto_click_check.type = 'checkbox';
+    auto_click_check.checked = is_clicking;
+    auto_click_check.name = 'auto_click_check';
+    auto_click_check.addEventListener('change', (e) => {
+        if (auto_click_check.checked) {
+            is_clicking = true;
+            clearInterval(autoclicker);
+            start_autoclicker();
+        } else {
+            is_clicking = false;
+            clearInterval(autoclicker);
         }
+    });
+    settings.appendChild(auto_click_check);
+    let auto_click_label = document.createElement('label');
+    auto_click_label.setAttribute('for', 'auto_click_check');
+    auto_click_label.innerText = 'AutoClicker';
+    settings.appendChild(auto_click_label);
+
+    settings.appendChild(br());
+    let auto_buy_check = document.createElement('input');
+    auto_buy_check.type = 'checkbox';
+    auto_buy_check.checked = is_autobuying;
+    auto_buy_check.name = 'auto_buy_check';
+    auto_buy_check.addEventListener('change', (e) => {
+        if (auto_buy_check.checked) {
+            is_autobuying = true;
+            clearInterval(autobuyer);
+            autobuyer = setInterval(autobuy, 1000);
+        } else {
+            clearInterval(autobuyer);
+            is_autobuying = false;
+        }
+    });
+    settings.appendChild(auto_buy_check);
+    let auto_buy_label = document.createElement('label');
+    auto_buy_label.setAttribute('for', 'auto_buy_check');
+    auto_buy_label.innerText = 'AutoBuyer';
+    settings.appendChild(auto_buy_label);
+
+
+    settings.appendChild(br());
+    settings.appendChild(menu_button(
+        'Close', () => {settings.style.display = 'none';}
     ));
 
-    e.preventDefault()
+    e.preventDefault();
+});
+
+document.addEventListener('contextmenu', (e) => {
+    if (!(options_button.contains(e.target))) {
+        settings.style.display = 'none';
+    }
+
+    e.preventDefault();
 });
 
 
