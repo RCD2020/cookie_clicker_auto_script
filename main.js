@@ -7,6 +7,10 @@ let is_autobuying = false;
 let golden  = document.getElementById('goldenCookie');
 let shimmer = document.getElementById('shimmers');
 
+const PREVENT_AUTOBUY = [
+    69
+];
+
 
 const style = document.createElement('style');
 style.textContent = `
@@ -79,7 +83,7 @@ function autobuy() {
         let upgrade    = Game.UpgradesById[upgrade_id];
         let price      = upgrade.getPrice();
 
-        if (price < total_cookies) {
+        if (price < total_cookies && !(PREVENT_AUTOBUY.includes(upgrade_id))) {
             upgrades[i].click();
             total_cookies = Game.cookies;
         }
