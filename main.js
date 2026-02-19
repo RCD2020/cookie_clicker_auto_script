@@ -9,7 +9,7 @@ let golden  = document.getElementById('goldenCookie');
 let shimmer = document.getElementById('shimmers');
 
 const PREVENT_AUTOBUY = [
-    69
+    69, 71, 74, 84, 85
 ];
 
 
