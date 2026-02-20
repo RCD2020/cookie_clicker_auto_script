@@ -9,7 +9,15 @@ let golden  = document.getElementById('goldenCookie');
 let shimmer = document.getElementById('shimmers');
 
 const PREVENT_AUTOBUY = [
-    69, 71, 74, 84, 85
+    69, 71, 74, 84, 85, // grandmageddon
+    182, // Festive Biscuit
+    183, // Ghostly Biscuit
+    184, // Lovesick Biscuit
+    185, // Fool's Biscuit
+    209, // Bunny Biscuit
+    331, // Golden Switch
+    333, // Milk Selector
+    414  // Background Selector
 ];
 
 
