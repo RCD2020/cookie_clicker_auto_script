@@ -1,5 +1,6 @@
 let cookie         = document.getElementById('bigCookie');
 let options_button = document.getElementById('prefsButton').children[0];
+let legacy_button  = document.getElementById('legacyButton');
 let autoclicker;
 let is_clicking = false;
 let autobuyer;
@@ -324,5 +325,16 @@ function click_golden_cookies() {
         console.log('clicked shimmer');
     }
 }
+
+
+legacy_button.addEventListener('click', (e) => {
+    settings.style.display = 'none';
+
+    clearInterval(autoclicker);
+    clearInterval(autobuy);
+    is_clicking   = false;
+    is_autobuying = false;
+});
+
 
 setInterval(click_golden_cookies, 1000 * 10);
