@@ -1,6 +1,6 @@
 let cookie         = document.getElementById('bigCookie');
 let options_button = document.getElementById('prefsButton').children[0];
-let legacy_button  = document.getElementById('legacyButton');
+let legacy_button  = document.getElementById('legacyButton').getElementsByClassName('subButton')[0];
 let autoclicker;
 let is_clicking = false;
 let autobuyer;
@@ -331,7 +331,7 @@ legacy_button.addEventListener('click', (e) => {
     settings.style.display = 'none';
 
     clearInterval(autoclicker);
-    clearInterval(autobuy);
+    clearInterval(autobuyer);
     is_clicking   = false;
     is_autobuying = false;
 });
