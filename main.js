@@ -4,6 +4,7 @@ let autoclicker;
 let is_clicking = false;
 let autobuyer;
 let is_autobuying = false;
+let autobuy_speed = 1000;
 
 let golden  = document.getElementById('goldenCookie');
 let shimmer = document.getElementById('shimmers');
@@ -174,7 +175,7 @@ function toggle_autobuyer() {
         clearInterval(autobuyer);
         is_autobuying = false;
     } else {
-        autobuyer = setInterval(autobuy, 1000);
+        autobuyer = setInterval(autobuy, autobuy_speed);
         is_autobuying = true;
     }
 }
@@ -264,7 +265,7 @@ options_button.addEventListener('contextmenu', (e) => {
         if (auto_buy_check.checked) {
             is_autobuying = true;
             clearInterval(autobuyer);
-            autobuyer = setInterval(autobuy, 1000);
+            autobuyer = setInterval(autobuy, autobuy_speed);
         } else {
             clearInterval(autobuyer);
             is_autobuying = false;
@@ -275,6 +276,21 @@ options_button.addEventListener('contextmenu', (e) => {
     auto_buy_label.setAttribute('for', 'auto_buy_check');
     auto_buy_label.innerText = 'AutoBuyer';
     settings.appendChild(auto_buy_label);
+
+    settings.appendChild(br());
+    let auto_buy_slider = document.createElement('input');
+    auto_buy_slider.type = 'range';
+    auto_buy_slider.min   = 10;
+    auto_buy_slider.max   = 1000;
+    auto_buy_slider.value = autobuy_speed;
+    auto_buy_slider.addEventListener('change', (e) => {
+        autobuy_speed = auto_buy_slider.value;
+        if (is_autobuying) {
+            clearInterval(autobuyer);
+            autobuyer = setInterval(autobuy, autobuy_speed);
+        }
+    })
+    settings.appendChild(auto_buy_slider);
 
 
     settings.appendChild(br());
